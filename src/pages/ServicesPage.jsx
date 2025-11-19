@@ -178,36 +178,7 @@ const ServicesPage = () => {
         </div>
       </section>
 
-      {/* School Partners */}
-      <section className="section-padding bg-white">
-        <div className="container-custom">
-          <div className="text-center mb-12" data-aos="fade-up">
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">
-              School Partnerships
-            </h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Highlighting our successful collaborations with schools in Betul
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {partners.map((partner, index) => (
-              <div key={index} className="card" data-aos="fade-up" data-aos-delay={index * 100}>
-                <div className="aspect-video rounded-lg overflow-hidden mb-6">
-                  <img
-                    src={partner.image}
-                    alt={partner.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">{partner.name}</h3>
-                <p className="text-primary-600 font-medium mb-3">{partner.location}</p>
-                <p className="text-gray-700">{partner.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      
 
       {/* Call to Action */}
       <section className="section-padding bg-gradient-to-r from-primary-600 to-secondary-500 text-white">

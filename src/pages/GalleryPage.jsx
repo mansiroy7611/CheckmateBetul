@@ -1,251 +1,114 @@
-import React from 'react'
-import { Camera, Users, Trophy, Heart, Play, Download } from 'lucide-react'
+import React, { useEffect, useRef } from 'react'
 
 const GalleryPage = () => {
   const galleryImages = [
-    {
-      id: 1,
-      src: "https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?w=600&h=400&fit=crop",
-      title: "Chess Training Session",
-      description: "Girls learning chess strategies during an in-person training session",
-      category: "Training"
-    },
-    {
-      id: 2,
-      src: "https://images.unsplash.com/photo-1553484771-371a605b060b?w=600&h=400&fit=crop",
-      title: "Online Mentorship",
-      description: "Virtual coaching session connecting rural students with expert instructors",
-      category: "Online"
-    },
-    {
-      id: 3,
-      src: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=400&fit=crop",
-      title: "School Partnership",
-      description: "Students at Little Flower Sr. Convent School participating in chess club",
-      category: "School"
-    },
-    {
-      id: 4,
-      src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=400&fit=crop",
-      title: "Tournament Preparation",
-      description: "Girls preparing for their first competitive chess tournament",
-      category: "Competition"
-    },
-    {
-      id: 5,
-      src: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=400&fit=crop",
-      title: "Community Building",
-      description: "WhatsApp community members sharing chess tips and encouragement",
-      category: "Community"
-    },
-    {
-      id: 6,
-      src: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=600&h=400&fit=crop",
-      title: "Award Ceremony",
-      description: "Recognizing outstanding achievements in chess education",
-      category: "Recognition"
-    },
-    {
-      id: 7,
-      src: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&h=400&fit=crop",
-      title: "Multilingual Learning",
-      description: "Chess instruction in Hindi and English for better accessibility",
-      category: "Education"
-    },
-    {
-      id: 8,
-      src: "https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=600&h=400&fit=crop",
-      title: "Success Stories",
-      description: "Celebrating the achievements of our chess champions",
-      category: "Success"
-    }
+    { id: 1, src: "https://res.cloudinary.com/dhpmhhzhv/image/upload/v1763536471/Copy_of_Screenshot_2025-07-31_113758_k0i2lb.png", title: "Gallery image 1", headline: "Club Finals Night", description: "Friendly rapid matches and coaching moments from the finals." },
+    { id: 2, src: "https://res.cloudinary.com/dhpmhhzhv/image/upload/v1763536476/Copy_of_FirstMeeting_lxb54s.png", title: "Gallery image 2" },
+    { id: 3, src: "https://res.cloudinary.com/dhpmhhzhv/image/upload/v1763536474/Copy_of_Screenshot_2025-07-14_at_10.37.14_AM_txjrhd.png", title: "Gallery image 3" },
+    { id: 4, src: "https://res.cloudinary.com/dhpmhhzhv/image/upload/v1763536473/Copy_of_Screenshot_2025-07-21_at_11.39.15_AM_ktzqem.png", title: "Gallery image 4", headline: "First Meeting", description: "Our very first meetup — introductions and opening theory." },
+    { id: 5, src: "https://res.cloudinary.com/dhpmhhzhv/image/upload/v1763536472/Copy_of_Screenshot_2025-07-14_at_11.00.50_AM_yhkabo.png", title: "Gallery image 5" },
+    { id: 6, src: "https://res.cloudinary.com/dhpmhhzhv/image/upload/v1763536472/Copy_of_Screenshot_2025-07-15_at_11.31.59_AM_zvumy5.png", title: "Gallery image 6" },
+    { id: 7, src: "https://res.cloudinary.com/dhpmhhzhv/image/upload/v1763536472/Copy_of_Screenshot_2025-07-14_at_11.01.07_AM_qtij7k.png", title: "Gallery image 7" },
+    { id: 8, src: "https://res.cloudinary.com/dhpmhhzhv/image/upload/v1763536471/Copy_of_Screenshot_2025-07-30_at_11.37.41_AM_xwzmj1.png", title: "Gallery image 8", headline: "Training Day", description: "Tactics session focusing on forks, pins and skewers." },
+    { id: 9, src: "https://res.cloudinary.com/dhpmhhzhv/image/upload/v1763536471/Copy_of_Screenshot_2025-07-17_at_11.34.06_AM_ff0sux.png", title: "Gallery image 9" },
+    { id: 10, src: "https://res.cloudinary.com/dhpmhhzhv/image/upload/v1763536471/Copy_of_Screenshot_2025-07-31_113758_k0i2lb.png", title: "Gallery image 10" },
+    { id: 11, src: "https://res.cloudinary.com/dhpmhhzhv/image/upload/v1763536470/Copy_of_Screenshot_2025-09-06_at_11.36.07_AM_bkq2qj.png", title: "Gallery image 11" },
+    { id: 12, src: "https://res.cloudinary.com/dhpmhhzhv/image/upload/v1763536470/Copy_of_Screenshot_2025-09-06_at_11.36.08_AM_iczfdh.png", title: "Gallery image 12" },
+    { id: 13, src: "https://res.cloudinary.com/dhpmhhzhv/image/upload/v1763536468/WhatsApp_Image_2025-11-07_at_22.29.33_1_f4t7vz.jpg", title: "Gallery image 13" }
   ]
 
-  const categories = ["All", "Training", "Online", "School", "Competition", "Community", "Recognition", "Education", "Success"]
+  const videoRef = useRef(null)
 
-  const stats = [
-    {
-      icon: Users,
-      number: "150+",
-      label: "Students Trained",
-      description: "Girls empowered through chess education"
-    },
-    {
-      icon: Trophy,
-      number: "25+",
-      label: "Tournaments",
-      description: "Competitions organized and participated"
-    },
-    {
-      icon: Heart,
-      number: "5",
-      label: "School Partners",
-      description: "Educational institutions collaborating with us"
-    },
-    {
-      icon: Camera,
-      number: "1000+",
-      label: "Memories Created",
-      description: "Moments captured in our journey"
-    }
-  ]
+  useEffect(() => {
+    const el = videoRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+
+    // Play when at least 40% of the video is visible
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.4) {
+            // try to play, some browsers return a promise
+            const p = el.play()
+            if (p && typeof p.then === 'function') p.catch(() => {})
+          } else {
+            try { el.pause() } catch (e) {}
+          }
+        })
+      },
+      { threshold: [0, 0.25, 0.4, 0.75, 1] }
+    )
+
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [])
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Hero Section */}
-      <section className="bg-gradient-to-r from-primary-900 to-primary-700 text-primary-100 section-padding">
-        <div className="container-custom text-center">
-          <h1 className="text-3xl sm:text-4xl font-bold mb-6" data-aos="fade-up">
-            Gallery
-          </h1>
-          <p className="text-lg max-w-3xl mx-auto opacity-90" data-aos="fade-up" data-aos-delay="200">
-            Capturing moments of empowerment, learning, and achievement in our chess education journey
-          </p>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="section-padding bg-white">
+    <div className="min-h-screen bg-dark-cream text-dark-plum font-sans">
+      {/* Featured video with themed header */}
+      <section className="py-12">
         <div className="container-custom">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center" data-aos="fade-up" data-aos-delay={index * 100}>
-                <div className="bg-primary-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-                  <stat.icon className="h-10 w-10 text-primary-900" />
+          <div className="max-w-3xl mx-auto text-center mb-8" data-aos="fade-up">
+            <h2 className="text-3xl md:text-4xl font-extrabold text-dark-plum mb-2">Featured Video</h2>
+            <p className="text-base md:text-lg text-primary-700 max-w-3xl mx-auto">Watch a short promo showcasing our work</p>
+          </div>
+
+          <div className="flex justify-center" data-aos="fade-up">
+            <div className="relative w-full max-w-4xl rounded-xl shadow-2xl ring-1 ring-primary-200 overflow-hidden bg-white/80">
+              <video
+                ref={videoRef}
+                src="https://res.cloudinary.com/dhpmhhzhv/video/upload/v1763536487/CMB_PROMO_VIDEO_b9jdpe.mp4"
+                className="w-full h-72 md:h-96 object-cover"
+                muted
+                loop
+                playsInline
+              />
+
+              <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
+                <div className="bg-dark-plum/60 rounded-full p-4 opacity-90">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 text-dark-cream" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
                 </div>
-                <h3 className="text-2xl font-bold text-primary-900 mb-2">{stat.number}</h3>
-                <p className="text-base font-semibold text-gray-900 mb-1">{stat.label}</p>
-                <p className="text-gray-600 text-sm">{stat.description}</p>
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Filter Section */}
-      <section className="section-padding bg-gray-50">
+      {/* Gallery section */}
+      <section className="py-12">
         <div className="container-custom">
           <div className="text-center mb-8" data-aos="fade-up">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Our Journey in Pictures</h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Explore our gallery to see the impact of chess education on rural girls
-            </p>
+            <div className="inline-block px-4 py-2 rounded-full bg-gradient-to-r from-primary-100 to-accent-100 text-dark-plum font-semibold">Gallery</div>
+            <h3 className="text-3xl md:text-4xl font-bold text-dark-plum mt-4">Our Moments</h3>
+            <p className="text-base text-primary-700 max-w-2xl mx-auto mt-2">A collection of moments from our chess education journey</p>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-4 mb-12" data-aos="fade-up" data-aos-delay="200">
-            {categories.map((category) => (
-              <button
-                key={category}
-                className={`px-6 py-3 rounded-full text-sm font-medium transition-colors ${
-                  category === "All"
-                    ? "bg-primary-900 text-primary-100"
-                    : "bg-white text-gray-700 hover:bg-primary-100 hover:text-primary-900 border border-gray-200"
-                }`}
-              >
-                {category}
-              </button>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6" data-aos="fade-up">
+            {galleryImages.map((image, idx) => (
+              <figure key={image.id} className="relative group overflow-hidden rounded-xl bg-white shadow transition-shadow hover:shadow-2xl">
+                <img
+                  src={image.src}
+                  alt={image.title}
+                  loading="lazy"
+                  className={`w-full h-64 sm:h-56 md:h-64 object-cover transition-transform duration-500 group-hover:scale-105`}
+                />
+
+                <figcaption className="absolute inset-0 flex items-end p-4">
+                  { (image.headline || image.description) ? (
+                    <div className="w-full bg-gradient-to-t from-dark-plum/80 to-transparent text-white p-4 rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      {image.headline && <h4 className="text-sm md:text-base font-semibold">{image.headline}</h4>}
+                      {image.description && <p className="text-xs md:text-sm mt-1 opacity-90">{image.description}</p>}
+                    </div>
+                  ) : (
+                    <div className="w-full bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 px-3 py-2 rounded">
+                      <span className="text-sm text-white">{image.title}</span>
+                    </div>
+                  )}
+                </figcaption>
+              </figure>
             ))}
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {galleryImages.map((image, index) => (
-              <div key={image.id} className="card overflow-hidden group" data-aos="fade-up" data-aos-delay={index * 100}>
-                <div className="aspect-video overflow-hidden mb-4">
-                  <img
-                    src={image.src}
-                    alt={image.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <div className="flex items-center justify-between mb-2">
-                  <span className="bg-primary-100 text-primary-900 px-3 py-1 rounded-full text-xs font-medium">
-                    {image.category}
-                  </span>
-                  <div className="flex space-x-2">
-                    <button className="p-2 text-gray-400 hover:text-primary-900 transition-colors">
-                      <Play className="h-4 w-4" />
-                    </button>
-                    <button className="p-2 text-gray-400 hover:text-primary-900 transition-colors">
-                      <Download className="h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
-                <h3 className="text-base font-semibold text-gray-900 mb-2">{image.title}</h3>
-                <p className="text-gray-600 text-sm">{image.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Video Section */}
-      <section className="section-padding bg-white">
-        <div className="container-custom">
-          <div className="text-center mb-12" data-aos="fade-up">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Featured Videos</h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Watch our students in action and learn about our impact
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div className="card" data-aos="fade-right">
-              <div className="aspect-video bg-gradient-to-br from-primary-100 to-primary-200 rounded-lg mb-4 flex items-center justify-center">
-                <Play className="h-16 w-16 text-primary-900" />
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-3">Student Success Stories</h3>
-              <p className="text-gray-600 mb-4">
-                Hear directly from our students about how chess education has transformed their lives and built their confidence.
-              </p>
-              <button className="btn-primary">
-                Watch Video
-              </button>
-            </div>
-
-            <div className="card" data-aos="fade-left">
-              <div className="aspect-video bg-gradient-to-br from-primary-200 to-primary-300 rounded-lg mb-4 flex items-center justify-center">
-                <Play className="h-16 w-16 text-primary-900" />
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-3">Training Session Highlights</h3>
-              <p className="text-gray-600 mb-4">
-                See our expert instructors in action, teaching strategic thinking and chess fundamentals to rural girls.
-              </p>
-              <button className="btn-primary">
-                Watch Video
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Call to Action */}
-      <section className="section-padding bg-gradient-to-r from-primary-900 to-primary-700 text-primary-100">
-        <div className="container-custom text-center">
-          <div data-aos="fade-up">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-6">
-              Be Part of Our Story
-            </h2>
-            <p className="text-lg mb-8 max-w-3xl mx-auto opacity-90">
-              Join us in creating more moments of empowerment and achievement. Your support helps us reach more rural girls with chess education.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="https://docs.google.com/forms/d/e/1FAIpQLSchvOxnVVmVOuLP1nTyniS_EomVSSFKKgGWbiewkhfJ5sDnbQ/viewform"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-primary-100 text-primary-900 hover:bg-primary-200 font-semibold py-3 px-8 rounded-lg transition-colors duration-200 shadow-lg hover:shadow-xl inline-flex items-center space-x-2"
-              >
-                <span>Join Our Program</span>
-                <Users className="h-5 w-5" />
-              </a>
-              <a
-                href="mailto:checkmatebetul@gmail.com"
-                className="border-2 border-primary-100 text-primary-100 hover:bg-primary-100 hover:text-primary-900 font-semibold py-3 px-8 rounded-lg transition-all duration-200 inline-flex items-center space-x-2"
-              >
-                <span>Share Your Story</span>
-                <Camera className="h-5 w-5" />
-              </a>
-            </div>
           </div>
         </div>
       </section>

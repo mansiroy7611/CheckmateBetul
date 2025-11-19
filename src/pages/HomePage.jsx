@@ -8,31 +8,31 @@ const HomePage = () => {
   // Sample chess players data
   const chessPlayers = [
     {
-      name: "Priya Sharma",
+      name: "Lesika Mahatkar",
       type: "king",
-      rating: 1450,
+      rating: 1125,
       title: "Chess Champion, Betul",
-      isOnline: true,
-      achievements: ["State Champion", "School Leader"],
+      isOnline: false,
+      achievements: ["Improved discipline", "Leader"],
       story: "Chess taught me to think strategically not just on the board, but in life. I now lead our school's chess club and help other girls learn."
     },
     {
-      name: "Anita Patel",
+      name: "Aenam Khan",
       type: "queen",
-      rating: 1380,
+      rating: 1241,
       title: "Chess Mentor, Rural India",
       isOnline: false,
-      achievements: ["Tournament Organizer", "Community Leader"],
-      story: "Through chess, I found my voice and confidence. Now I teach other girls in my village and organize tournaments."
+      achievements: ["Quick improvement", "Class advocate"],
+      story: "Chess has made me stronger academically, improving my critical thinking and confidence."
     },
     {
-      name: "Sakshi Verma",
+      name: "Tanishka Singh Verma ",
       type: "knight",
-      rating: 1320,
+      rating: 1105,
       title: "Rising Star, Madhya Pradesh",
-      isOnline: true,
-      achievements: ["Tech Innovator", "Future Developer"],
-      story: "Chess opened doors I never knew existed. I'm now studying computer science and plan to create chess apps for rural girls."
+      isOnline: false,
+      achievements: ["Intermediate Level", "School Leader"],
+      story: "Chess opens doors I never knew existed. I was featured in one of the largest national publications and got to learn the game from masters and internationally rated players."
     }
   ]
 
@@ -171,15 +171,8 @@ const HomePage = () => {
                 <div className="absolute inset-0 bg-gradient-to-br from-accent-500/10 to-accent-500/5 rounded-3xl"></div>
                 
                 {/* Chess pieces representing Avika's journey */}
-                <div className="relative z-10">
-                  <div className="grid grid-cols-3 gap-4">
-                    <King className="h-16 w-16 text-accent-500 chess-glow" />
-                    <Queen className="h-16 w-16 text-accent-500 chess-move" />
-                    <Pawn className="h-12 w-12 text-accent-500 chess-bounce" />
-                    <Rook className="h-14 w-14 text-accent-500 chess-rotate" />
-                    <Bishop className="h-14 w-14 text-accent-500 chess-move" />
-                    <Knight className="h-12 w-12 text-accent-500 chess-bounce" />
-                  </div>
+                <div className="relative ">
+                  <img src="https://res.cloudinary.com/dhpmhhzhv/image/upload/v1763546278/headshotchesskid_-_Avika_Shukla_vgkdvu.png" alt="" />
                 </div>
                 
                 {/* Decorative chess elements */}

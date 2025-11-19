@@ -25,24 +25,24 @@ const AboutPage = () => {
 
   const milestones = [
     {
-      year: "2023",
+      year: "2024",
       title: "Foundation",
       description: "Checkmate Betul was founded by Avika Shukla after her inspiring visit to Betul, India."
     },
     {
-      year: "2024",
+      year: "2025",
       title: "First Partnerships",
       description: "Established partnerships with Little Flower Sr. Convent School and Satpuda Valley Public School."
     },
     {
-      year: "2024",
+      year: "2025",
       title: "Recognition",
       description: "Featured in Indian Express and recognized by FIDE Social Chess and Women's Commission."
     },
     {
-      year: "2024",
+      year: "2025",
       title: "Expansion",
-      description: "Launched online mentorship programs and WhatsApp community support network."
+      description: "Launched a hybrid mentorship program in Amla, Gwalior, and Uttar Pradesh and have established partnerships with schools in these districts."
     }
   ]
 

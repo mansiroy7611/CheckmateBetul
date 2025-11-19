@@ -12,9 +12,10 @@ import ScrollToTop from './components/ScrollToTop.jsx'
 import HomePage from './pages/HomePage.jsx'
 import AboutPage from './pages/AboutPage.jsx'
 import ServicesPage from './pages/ServicesPage.jsx'
-import BlogPage from './pages/BlogPage.jsx'
 import ContactPage from './pages/ContactPage.jsx'
 import GalleryPage from './pages/GalleryPage.jsx'
+import Team from './pages/Team.jsx'
+import SchoolPartnership from './pages/SchoolPartnership.jsx'
 
 function App() {
   useEffect(() => {
@@ -35,9 +36,10 @@ function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/team" element={<Team />} />
             <Route path="/services" element={<ServicesPage />} />
-            <Route path="/blog" element={<BlogPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/partnerships" element={<SchoolPartnership />} />
             <Route path="/gallery" element={<GalleryPage />} />
           </Routes>
         </main>
