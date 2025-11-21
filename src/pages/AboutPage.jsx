@@ -149,36 +149,7 @@ const AboutPage = () => {
         </div>
       </section>
 
-      {/* Meet the Team */}
-      <section className="section-padding bg-white">
-        <div className="container-custom">
-          <div className="text-center mb-12" data-aos="fade-up">
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">
-              Meet Our Team
-            </h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Passionate individuals dedicated to empowering rural girls through chess education
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {teamMembers.map((member, index) => (
-              <div key={index} className="card text-center" data-aos="fade-up" data-aos-delay={index * 100}>
-                <div className="mb-6">
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="w-32 h-32 rounded-full mx-auto object-cover shadow-lg"
-                  />
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">{member.name}</h3>
-                <p className="text-primary-600 font-medium mb-4">{member.role}</p>
-                <p className="text-gray-700">{member.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      
 
       {/* Recognition */}
       <section className="section-padding bg-gradient-to-r from-primary-600 to-secondary-500 text-white">
